@@ -1,0 +1,61 @@
+[build-system]
+requires = ["setuptools>=68.0", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "revit-dual-mcp"
+version = "1.0.0"
+description = "Dual-bridge Python SDK, CLI, and 3D AgentViz telemetry controller for Autodesk Revit MCP workflows (JSON-RPC 2.0 TCP + Win32 Named Pipe)"
+readme = "README.md"
+license = {text = "MIT"}
+requires-python = ">=3.10"
+authors = [
+    {name = "Leonid Litvin"}
+]
+keywords = [
+    "revit",
+    "bim",
+    "mcp",
+    "model-context-protocol",
+    "autodesk",
+    "cad",
+    "json-rpc",
+    "named-pipe",
+    "ai-agents",
+]
+classifiers = [
+    "Development Status :: 5 - Production/Stable",
+    "Intended Audience :: Developers",
+    "License :: OSI Approved :: MIT License",
+    "Operating System :: OS Independent",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3.10",
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
+    "Programming Language :: Python :: 3.13",
+    "Topic :: Scientific/Engineering :: Architecture",
+    "Topic :: Software Development :: Libraries :: Python Modules",
+]
+dependencies = []
+
+[project.optional-dependencies]
+dev = [
+    "pytest>=8.0.0",
+]
+
+[project.scripts]
+revit-dual-mcp = "revit_dual_mcp.client:main"
+revit-mcp-launcher = "revit_dual_mcp.launcher:main"
+revit-agentviz = "revit_dual_mcp.agentviz:main"
+
+[project.urls]
+Homepage = "https://github.com/litvinleonid-alt/revit-dual-mcp"
+Repository = "https://github.com/litvinleonid-alt/revit-dual-mcp"
+Issues = "https://github.com/litvinleonid-alt/revit-dual-mcp/issues"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-v"
