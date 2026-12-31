@@ -18,7 +18,7 @@ from .launcher import (
     probe_all_bridges,
 )
 
-__version__ = "1.0.0"
+__version__ = "1.1.0"
 
 __all__ = [
     "AGENT_PALETTE",

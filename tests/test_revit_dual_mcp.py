@@ -142,6 +142,13 @@ def test_ab_endpoint_discovery(tmp_path: Path) -> None:
     assert eps[0]["pipeName"] == "AB.RevitMcp.Bridge.2020.live"
     assert ab.resolve_pipe_path() == r"\\.\pipe\AB.RevitMcp.Bridge.2020.live"
 
+    # Auto mode scans Revit 2020-2026 and prioritizes the newest version first
+    ab_auto = AbPipeRevitBridge(revit_version="auto", endpoints_dir=tmp_path)
+    auto_eps = ab_auto.discover_endpoints(verify_pid=True)
+    assert len(auto_eps) == 2
+    assert auto_eps[0]["revitVersion"] == "2024"
+    assert ab_auto.resolve_pipe_path() == r"\\.\pipe\AB.RevitMcp.Bridge.2024.other"
+
 
 def test_agentviz_avatar_lifecycle_and_dual_client(tmp_path: Path) -> None:
     with AgentVizAvatar(agent_id="agent-test", name="Tester", state_dir=tmp_path) as av:

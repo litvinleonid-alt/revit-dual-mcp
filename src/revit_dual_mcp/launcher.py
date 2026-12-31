@@ -10,14 +10,20 @@ import time
 from pathlib import Path
 from typing import Any
 
-from .client import AbPipeRevitBridge, TcpRevitBridge
+from .client import SUPPORTED_REVIT_VERSIONS, AbPipeRevitBridge, TcpRevitBridge
 
 
 def resolve_revit_exe(revit_version: str | None = None) -> Path:
     explicit = os.environ.get("REVIT_EXE")
     if explicit:
         return Path(explicit)
-    ver = revit_version or os.environ.get("REVIT_VERSION", "2020")
+    ver = revit_version or os.environ.get("REVIT_VERSION", "auto")
+    if ver.lower() == "auto":
+        for candidate_ver in SUPPORTED_REVIT_VERSIONS:
+            candidate = Path(rf"C:\Program Files\Autodesk\Revit {candidate_ver}\Revit.exe")
+            if candidate.exists():
+                return candidate
+        return Path(r"C:\Program Files\Autodesk\Revit 2024\Revit.exe")
     return Path(rf"C:\Program Files\Autodesk\Revit {ver}\Revit.exe")
 
 

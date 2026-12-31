@@ -217,6 +217,9 @@ class TcpRevitBridge:
         return self.call("send_code_to_revit", {"code": code, "parameters": parameters or []})
 
 
+SUPPORTED_REVIT_VERSIONS = ("2026", "2025", "2024", "2023", "2022", "2021", "2020")
+
+
 class AbPipeRevitBridge:
     """Direct Named-Pipe client to AB.RevitMcp (4-byte LE framed UTF-8 JSON)."""
 
@@ -228,13 +231,15 @@ class AbPipeRevitBridge:
         client_name: str = "revit-dual-mcp",
     ) -> None:
         self.explicit_pipe = pipe_name or os.environ.get("AB_REVITMCP_PIPE")
-        self.revit_version = revit_version if revit_version is not None else os.environ.get("REVIT_VERSION", "2020")
+        env_ver = os.environ.get("REVIT_VERSION", "auto")
+        self.revit_version = env_ver if revit_version is None else str(revit_version)
         self.endpoints_dir = endpoints_dir or default_ab_endpoints_dir()
         self.client_name = client_name
 
     def discover_endpoints(self, *, verify_pid: bool = True) -> list[dict[str, Any]]:
         if not self.endpoints_dir.exists():
             return []
+        auto_mode = not self.revit_version or self.revit_version.lower() == "auto"
         live: list[dict[str, Any]] = []
         for f in sorted(self.endpoints_dir.glob("revit-*.json")):
             try:
@@ -244,11 +249,19 @@ class AbPipeRevitBridge:
             pid = int(ep.get("processId") or 0)
             if verify_pid and not is_pid_alive(pid):
                 continue
-            if self.revit_version and str(ep.get("revitVersion")) != str(self.revit_version):
+            if not auto_mode and str(ep.get("revitVersion")) != str(self.revit_version):
                 continue
             if ep.get("pipeName"):
                 live.append(ep)
-        live.sort(key=lambda item: str(item.get("startedUtc", "")), reverse=True)
+
+        def _sort_key(item: dict[str, Any]) -> tuple[int, str]:
+            try:
+                ver_num = int(str(item.get("revitVersion", "0")))
+            except ValueError:
+                ver_num = 0
+            return (ver_num, str(item.get("startedUtc", "")))
+
+        live.sort(key=_sort_key, reverse=True)
         return live
 
     def resolve_pipe_path(self) -> str:
