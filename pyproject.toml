@@ -4,10 +4,10 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "revit-dual-mcp"
-version = "1.0.0"
+version = "1.1.0"
 description = "Dual-bridge Python SDK, CLI, and 3D AgentViz telemetry controller for Autodesk Revit MCP workflows (JSON-RPC 2.0 TCP + Win32 Named Pipe)"
 readme = "README.md"
-license = {text = "MIT"}
+license = "MIT"
 requires-python = ">=3.10"
 authors = [
     {name = "Leonid Litvin"}
@@ -26,7 +26,6 @@ keywords = [
 classifiers = [
     "Development Status :: 5 - Production/Stable",
     "Intended Audience :: Developers",
-    "License :: OSI Approved :: MIT License",
     "Operating System :: OS Independent",
     "Programming Language :: Python :: 3",
     "Programming Language :: Python :: 3.10",
