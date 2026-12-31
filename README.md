@@ -1,6 +1,7 @@
 # revit-dual-mcp
 
 [![CI](https://github.com/litvinleonid-alt/revit-dual-mcp/actions/workflows/ci.yml/badge.svg)](https://github.com/litvinleonid-alt/revit-dual-mcp/actions/workflows/ci.yml)
+[![PyPI version](https://img.shields.io/pypi/v/revit-dual-mcp.svg)](https://pypi.org/project/revit-dual-mcp/)
 [![Python 3.10+](https://img.shields.io/badge/python-3.10%2B-blue.svg)](https://www.python.org/downloads/)
 [![Zero Dependencies](https://img.shields.io/badge/dependencies-zero%20(stdlib)-brightgreen.svg)]()
 [![License: MIT](https://img.shields.io/badge/License-MIT-green.svg)](LICENSE)
